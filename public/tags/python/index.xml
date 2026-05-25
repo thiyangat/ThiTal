@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Python | THIYANGA TALAGALA</title>
+    <link>https://thiyanga.netlify.app/tags/python/</link>
+      <atom:link href="https://thiyanga.netlify.app/tags/python/index.xml" rel="self" type="application/rss+xml" />
+    <description>Python</description>
+    <generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-us</language><lastBuildDate>Wed, 18 Oct 2023 00:00:00 +0000</lastBuildDate>
+    <image>
+      <url>https://thiyanga.netlify.app/img/icon-192.png</url>
+      <title>Python</title>
+      <link>https://thiyanga.netlify.app/tags/python/</link>
+    </image>
+    
+    <item>
+      <title>My Posit::conf 2023 Experience - A Conference of Insights, Knowledge, Connections, and Explorations</title>
+      <link>https://thiyanga.netlify.app/post/posit/</link>
+      <pubDate>Wed, 18 Oct 2023 00:00:00 +0000</pubDate>
+      <guid>https://thiyanga.netlify.app/post/posit/</guid>
+      <description>&lt;img src=&#34;https://thiyanga.netlify.app/post/positimages/cb.png&#34; alt=&#34;posit&#34; width=&#34;900&#34;/&gt;
+&lt;p&gt;The Posit::conf 2023 (formerly known as RStudio conference) was held in &lt;a href=&#34;https://www.google.com/maps/place/Hyatt+Regency+Chicago/@41.8874495,-87.6242363,17z/data=!3m2!4b1!5s0x880e2ca8e189d17b:0x5290a436f2868f40!4m9!3m8!1s0x880e2ca924587447:0x880c1ae8574967ef!5m2!4m1!1i2!8m2!3d41.8874455!4d-87.6216614!16s%2Fm%2F02vpgg1?entry=ttu&#34;&gt;Hyatt Regency in Chicago, Illinois, USA&lt;/a&gt; from 16 to 20 September, 2023. This was the first conference held since the name was changed from RStudio to Posit. It was a conference full of learning, making connections, and feeling inspired. As an attendee, I had the privilege of participating in workshops, attending various events, listening to great talks, meeting talented individuals, and experiencing the empowering atmosphere of R Ladies. I am immensely grateful for &lt;a href=&#34;https://posit.co/&#34;&gt;Posit Software, PBC formerly RStudio, PBC&lt;/a&gt; for this valuable opportunity. In this blog post, I&amp;rsquo;ll share my experience from Posit::conf 2023.&lt;/p&gt;
+&lt;img src=&#34;https://thiyanga.netlify.app/post/positcover.png&#34; alt=&#34;posit&#34; width=&#34;900&#34;/&gt;
+&lt;h1 id=&#34;safe-positive-inclusive-and-respectful-and-welcoming-atmosphere-for-everyone&#34;&gt;Safe, positive, inclusive and respectful and welcoming atmosphere for everyone&lt;/h1&gt;
+&lt;p&gt;The conference had a code of conduct in place, which provided a safer environment by setting clear guidelines for expected behavior, ensuring that all participants feel respected, safe, included, and free from any form of harassment or discrimination. It provided a positive and welcoming atmosphere for everyone attending the event.&lt;/p&gt;
+&lt;img src=&#34;https://thiyanga.netlify.app/post/positimages/codeofconduct.png&#34; alt=&#34;posit&#34; width=&#34;900&#34;/&gt;
+&lt;h1 id=&#34;workshops&#34;&gt;Workshops&lt;/h1&gt;
+&lt;p&gt;The &lt;a href=&#34;https://posit.co/blog/workshops-at-posit-conf-2023/&#34;&gt;Posit conference workshops&lt;/a&gt; showcase a diverse array of topics, ensuring that there&amp;rsquo;s something for every data scientist, analyst, or programmer. These sessions are led by experts in their respective fields. I attended &lt;a href=&#34;https://posit-conf-2023.github.io/arrow/&#34;&gt;Big data with arrow in R&lt;/a&gt; conducted by Steph Hazlitt &amp;amp; Nic Crane and &lt;a href=&#34;https://posit-conf-2023.github.io/ds-workflows-python/&#34;&gt;Data science workflows with Posit tools: Python focus&lt;/a&gt; by Sam Edwardes and Gagandeep Singh.&lt;/p&gt;
+&lt;p&gt;The workshops truly represent the breadth and depth of the data science field, catering to the diverse needs and interests of attendees. The most of the workshop materials from the Posit conference have been published on their respective &lt;a href=&#34;https://github.com/posit-conf-2023&#34;&gt;GitHub&lt;/a&gt; pages. This move toward open accessibility of workshop content is a significant benefit to conference attendees and the broader community.&lt;/p&gt;
+&lt;h1 id=&#34;jan-paulss-inspiring-story-keynotes-talks&#34;&gt;Jan Pauls&amp;rsquo;s inspiring story, Keynotes, Talks&lt;/h1&gt;
+&lt;p&gt;The Posit conference began with an inspiring narrative shared by Jan Paul, whose story is deeply intertwined with the vital relationship between the &lt;a href=&#34;https://en.wikipedia.org/wiki/Penobscot&#34;&gt;Penobscot&lt;/a&gt; people and their life-sustaining river on Indian Island. Jan Paul works for the Penobscot Nation in the Department of Natural Resources and Water Quality. Her work involves employing open-source technology, including tools like R and the RStudio IDE, for data analysis. Her mission is to ensure the well-being of the river, thereby safeguarding the health of her people. You can watch the story using the following link:&lt;/p&gt;
+&lt;iframe width=&#34;560&#34; height=&#34;315&#34; src=&#34;https://www.youtube.com/embed/8VCr_bohahw?si=xBcSrHlM3OgrRuf9&#34; title=&#34;YouTube video player&#34; frameborder=&#34;0&#34; allow=&#34;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&#34; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;p&gt;The &lt;a href=&#34;https://posit.co/blog/keynotes-and-talks-at-posit-conf-2023/&#34;&gt;keynotes, talks and lightning talks&lt;/a&gt; featured an impressive line-up of speakers on various topics.
+The talks comprehensively address various facets of data science, spanning topics such as data wrangling, modeling, communication, production tools, reproducible research, open science, and sharing experiences on transitioning to R and Python. Jeremy Howard gave a fascinating keynote on &lt;a href=&#34;https://www.youtube.com/watch?v=jkrNMKz9pWU&#34;&gt;A Hackers’ Guide to Language Models&lt;/a&gt;.&lt;/p&gt;
+&lt;img src=&#34;https://thiyanga.netlify.app/post/positimages/conf.png&#34; alt=&#34;posit&#34; width=&#34;900&#34;/&gt;
+&lt;h1 id=&#34;r-ladies&#34;&gt;R Ladies&lt;/h1&gt;
+&lt;p&gt;R Ladies, a community that promotes gender diversity in the R programming community, had a significant presence at the conference. It was inspiring to see so many talented women sharing their expertise and experiences, and it reinforced the importance of diversity in tech. R Ladies events provided excellent networking opportunities. I had the chance to connect with amazing professionals, exchange ideas, and build lasting connections.&lt;/p&gt;
+&lt;img src=&#34;https://thiyanga.netlify.app/post/positimages/rladies.png&#34; alt=&#34;posit&#34; width=&#34;900&#34;/&gt;
+&lt;h1 id=&#34;opportunity-scholar-program&#34;&gt;Opportunity Scholar Program&lt;/h1&gt;
+&lt;p&gt;It was a fantastic initiative that ensured a diverse group of individuals had access to this enriching experience.&lt;/p&gt;
+&lt;img src=&#34;https://thiyanga.netlify.app/post/positimages/os.png&#34; alt=&#34;posit&#34; width=&#34;900&#34;/&gt;
+&lt;h1 id=&#34;meeting-great-people&#34;&gt;Meeting Great People&lt;/h1&gt;
+&lt;p&gt;Lastly, the people I met. Ample opportunities were provided for conference attendees to expand their networks. These events included a book signing reception, engaging &amp;ldquo;Birds of a Feather&amp;rdquo; coffee meetups, and a lively trivia night, among others. The R community is filled with passionate and talented individuals who are eager to collaborate and share knowledge. Building relationships with like-minded professionals and making new friends was truly invaluable.&lt;/p&gt;
+&lt;img src=&#34;https://thiyanga.netlify.app/post/positimages/meetpeople.png&#34; alt=&#34;posit&#34; width=&#34;900&#34;/&gt;
+&lt;h1 id=&#34;sightseeing-after-the-conference&#34;&gt;Sightseeing After the Conference&lt;/h1&gt;
+&lt;p&gt;While Posit::conf 2023 was undeniably the highlight of my trip, I couldn&amp;rsquo;t resist the allure of exploring the beautiful city that hosted this incredible event. After the conference wrapped up, I embarked on a sightseeing adventure that allowed me to immerse myself in the local culture and history.&lt;/p&gt;
+&lt;img src=&#34;https://thiyanga.netlify.app/post/positimages/site.png&#34; alt=&#34;posit&#34; width=&#34;900&#34;/&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>Building a website using Quarto</title>
+      <link>https://thiyanga.netlify.app/post/blog/</link>
+      <pubDate>Sun, 06 Nov 2022 00:00:00 +0000</pubDate>
+      <guid>https://thiyanga.netlify.app/post/blog/</guid>
+      <description>
+
+
+&lt;p&gt;I created &lt;a href=&#34;https://thiyanga-spatiotemporal.netlify.app/&#34;&gt;this blog&lt;/a&gt; using Quarto. Here are the steps that I used to create the blog.&lt;/p&gt;
+&lt;div id=&#34;step-1&#34; class=&#34;section level2&#34;&gt;
+&lt;h2&gt;Step 1&lt;/h2&gt;
+&lt;p&gt;Install Quarto. Follow the instructions in &lt;a href=&#34;https://quarto.org/docs/get-started/&#34;&gt;this&lt;/a&gt; tutorial.&lt;/p&gt;
+&lt;p&gt;On R Console install Quarto using the command&lt;/p&gt;
+&lt;pre class=&#34;r&#34;&gt;&lt;code&gt;install.packages(quarto)&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;div id=&#34;step-2&#34; class=&#34;section level2&#34;&gt;
+&lt;h2&gt;Step 2&lt;/h2&gt;
+&lt;p&gt;Create a git hub repository and create a RStudio project.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id=&#34;step-3&#34; class=&#34;section level2&#34;&gt;
+&lt;h2&gt;Step 3&lt;/h2&gt;
+&lt;p&gt;The type the following command in the RStudio terminal&lt;/p&gt;
+&lt;pre class=&#34;r&#34;&gt;&lt;code&gt;quarto create-project myblog --type website:blog&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will create a folder called &lt;code&gt;myblog&lt;/code&gt; with the following documents inside.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://thiyanga.netlify.app/post/quarto.PNG&#34; alt=&#34;final image&#34; width=&#34;400&#34;/&gt;&lt;/p&gt;
+&lt;p&gt;Copy all the documents inside the folder into your project folder, and delete the &lt;code&gt;myblog&lt;/code&gt; folder.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id=&#34;step-4&#34; class=&#34;section level2&#34;&gt;
+&lt;h2&gt;Step 4&lt;/h2&gt;
+&lt;p&gt;Rename &lt;code&gt;index.qmd&lt;/code&gt; to &lt;code&gt;blog.qmd&lt;/code&gt; and rename &lt;code&gt;about.qmd&lt;/code&gt; to &lt;code&gt;index.qmd&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id=&#34;step-5&#34; class=&#34;section level2&#34;&gt;
+&lt;h2&gt;Step 5&lt;/h2&gt;
+&lt;p&gt;Include your details to &lt;code&gt;_quarto.yml&lt;/code&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id=&#34;step-6&#34; class=&#34;section level2&#34;&gt;
+&lt;h2&gt;Step 6&lt;/h2&gt;
+&lt;p&gt;Click &lt;code&gt;Render&lt;/code&gt; button to preview the blog.&lt;/p&gt;
+&lt;p&gt;To preview the website in the current directory type the following command in the terminal&lt;/p&gt;
+&lt;pre class=&#34;r&#34;&gt;&lt;code&gt;quarto preview&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;div id=&#34;step-7&#34; class=&#34;section level2&#34;&gt;
+&lt;h2&gt;Step 7&lt;/h2&gt;
+&lt;p&gt;To publish the blog with Netlify, type the following command.&lt;/p&gt;
+&lt;pre class=&#34;r&#34;&gt;&lt;code&gt;quarto publish netlify&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;div id=&#34;other-useful-links&#34; class=&#34;section level2&#34;&gt;
+&lt;h2&gt;Other useful links&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#34;https://albert-rapp.de/posts/13_quarto_blog_writing_guide/13_quarto_blog_writing_guide.html&#34;&gt;https://albert-rapp.de/posts/13_quarto_blog_writing_guide/13_quarto_blog_writing_guide.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://quarto.org/docs/publishing/netlify.htm&#34;&gt;https://quarto.org/docs/publishing/netlify.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://beamilz.com/posts/2022-06-05-creating-a-blog-with-quarto/en/&#34;&gt;https://beamilz.com/posts/2022-06-05-creating-a-blog-with-quarto/en/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://bootswatch.com/&#34;&gt;Themes&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>Statistical Machine Learning for  Medicinal Plant Identification</title>
+      <link>https://thiyanga.netlify.app/project/medlea/</link>
+      <pubDate>Sun, 25 Jul 2021 00:00:00 +0000</pubDate>
+      <guid>https://thiyanga.netlify.app/project/medlea/</guid>
+      <description>&lt;h1 id=&#34;algorithm-for-leaves-classification&#34;&gt;Algorithm for leaves classification&lt;/h1&gt;
+&lt;h2 id=&#34;medipi-mediicinal-plant-identification-algorithm&#34;&gt;MEDIPI (&lt;strong&gt;MEDI&lt;/strong&gt;icinal &lt;strong&gt;P&lt;/strong&gt;lant &lt;strong&gt;I&lt;/strong&gt;dentification) algorithm&lt;/h2&gt;
+&lt;p&gt;Medicinal plants are usually identified by practitioners based on years of experience through
+sensory or olfactory senses. The other method of recognizing these plants involves Laboratory-
+based testing, which requires trained skills, data interpretation which is costly and time-intensive. Automatic ways to identify medicinal plants are useful especially for those that are lacking experience in herbal recognition. We introduce a computationally efficient new algorithm for medicinal plant classification.  We
+refer to our medicinal plant classification algorithm as MEDIPI : MEDIicinal Plant
+Identification. MEDIPI
+contains two main phases (i) The offline phase, and (ii) The online phase. The algorithm operates on a set of interpretable features  computed from the leaf images. The offline phase of the algorithm contains 4 main steps: i) image processing, ii) feature extraction, iii) train a algorithm. Figure 1 provides an overview of our algorithm. Figure 2 provides a selected set of features we use in the algorithm. The image processing steps are shown in Figure 3.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;medipi.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Figure 1: Overview of MEDIPI algorithm&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;sh_f.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Figure 2: Leaf image features&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;image_processing.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Figure 3: Image processing workflow&lt;/p&gt;
+&lt;h1 id=&#34;benchmark-dataset-for-plant-leaves-classification&#34;&gt;Benchmark dataset for plant leaves classification&lt;/h1&gt;
+&lt;p&gt;Researchers usually struggle and spend a lot of time
+establishing a database by gathering many leaf samples as raw data. By sharing our database we
+provide a training/test database to other researchers to develop new algorithms or to evaluate their algorithms. Furthermore,  data
+sharing encourages more connections and collaboration between scientists, which leads to better decision-making.&lt;/p&gt;
+&lt;h2 id=&#34;r-software-package-medlea-medicinal-leaf&#34;&gt;R Software Package &lt;code&gt;MedLEA&lt;/code&gt;: &lt;strong&gt;Med&lt;/strong&gt;icinal &lt;strong&gt;LEA&lt;/strong&gt;f&lt;/h2&gt;
+&lt;p&gt;The &lt;a href=&#34;https://github.com/SMART-Research/MedLEA&#34;&gt;MedLEA&lt;/a&gt; package provides two datasets.&lt;/p&gt;
+&lt;p&gt;i) A dataset of morphological and structural features of 471 medicinal plant leaves. The features of each species are recorded by manually viewing the medicinal plant repository available at (&lt;a href=&#34;http://www.instituteofayurveda.org/plants/&#34;&gt;http://www.instituteofayurveda.org/plants/&lt;/a&gt;). For more information visit at &lt;a href=&#34;https://github.com/SMART-Research/MedLEA&#34;&gt;https://github.com/SMART-Research/MedLEA&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;leaf.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Figure 4:  Some morphological characteristics of profiles&lt;/p&gt;
+&lt;p&gt;ii) Leaf image data set:  A database of leaf images of medicinal plants in Sri Lanka is
+not yet available. Hence, through this research, we establish a repository of medicinal
+plant images. This repository contains 1099 leaf images of 31 species. There are 29-45 images per species.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;imgleaf.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Figure 5: Few samples from the MedLEA images&lt;/p&gt;
+&lt;p&gt;You can get access to the data set via the MedLEA package.&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;install.packages(&amp;#34;MedLEA&amp;#34;)
+&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&#34;research-outputs&#34;&gt;Research outputs&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Papers&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://arxiv.org/abs/2106.08077&#34;&gt;Lakshika, J. P., &amp;amp; Talagala, T. S. (2021). Computer-aided Interpretable Features for Leaf Image Classification. arXiv preprint arXiv:2106.08077.&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Software&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Jayani P. G. Lakshika and Thiyanga S. Talagala (2021). MedLEA: Morphological and Structural Features of Medicinal Leaves. R package version 1.0.1.
+&lt;a href=&#34;https://CRAN.R-project.org/package=MedLEA&#34;&gt;https://CRAN.R-project.org/package=MedLEA&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://CRAN.R-project.org/package=MedLEA&#34;&gt;&lt;img src=&#34;http://www.r-pkg.org/badges/version/MedLEA&#34; alt=&#34;CRAN\_Status\_Badge&#34;&gt;&lt;/a&gt;
+&lt;a href=&#34;https://cran.r-project.org/package=MedLEA&#34;&gt;&lt;img src=&#34;http://cranlogs.r-pkg.org/badges/MedLEA&#34; alt=&#34;Downloads&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;blockquote class=&#34;twitter-tweet&#34;&gt;&lt;p lang=&#34;en&#34; dir=&#34;ltr&#34;&gt;Do you want a new data package for teaching? MedLEA package provides morphological and structural features of 471 medicinal plant leaves and 1099 leaf images of 31 species and 29-45 images per species. &lt;a href=&#34;https://t.co/y14wvvMBH8&#34;&gt;https://t.co/y14wvvMBH8&lt;/a&gt; &lt;a href=&#34;https://twitter.com/hashtag/rstats?src=hash&amp;amp;ref_src=twsrc%5Etfw&#34;&gt;#rstats&lt;/a&gt; &lt;a href=&#34;https://twitter.com/hashtag/DataVisualization?src=hash&amp;amp;ref_src=twsrc%5Etfw&#34;&gt;#DataVisualization&lt;/a&gt; &lt;a href=&#34;https://twitter.com/hashtag/dataviz?src=hash&amp;amp;ref_src=twsrc%5Etfw&#34;&gt;#dataviz&lt;/a&gt; &lt;a href=&#34;https://twitter.com/hashtag/MachineLearning?src=hash&amp;amp;ref_src=twsrc%5Etfw&#34;&gt;#MachineLearning&lt;/a&gt; &lt;a href=&#34;https://t.co/rYpyj16rTs&#34;&gt;pic.twitter.com/rYpyj16rTs&lt;/a&gt;&lt;/p&gt;&amp;mdash; Thiyanga Talagala (@thiyangt) &lt;a href=&#34;https://twitter.com/thiyangt/status/1381060311357136896?ref_src=twsrc%5Etfw&#34;&gt;April 11, 2021&lt;/a&gt;&lt;/blockquote&gt; &lt;script async src=&#34;https://platform.twitter.com/widgets.js&#34; charset=&#34;utf-8&#34;&gt;&lt;/script&gt;
+&lt;p&gt;&lt;strong&gt;Conference talks&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://www.youtube.com/channel/UCqfu75XVtV4s-W5aiw1tavQ&#34;&gt;Click here&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Research reproducibility&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;R codes and data to reproduce the results in the paper &amp;ldquo;Computer-aided Interpretable Features for Leaf Image Classification&amp;rdquo; available at &lt;a href=&#34;https://github.com/SMART-Research/leaffeatures_paper&#34;&gt;https://github.com/SMART-Research/leaffeatures_paper&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+  </channel>
+</rss>

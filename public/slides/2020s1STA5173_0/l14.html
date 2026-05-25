@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>STA 517 3.0 Programming and Statistical Computing with R</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Dr Thiyanga Talagala" />
+    <meta name="date" content="2020-11-22" />
+    <link href="libs/remark-css/default.css" rel="stylesheet" />
+    <link href="libs/remark-css/default-fonts.css" rel="stylesheet" />
+    <link href="libs/remark-css/duke-blue.css" rel="stylesheet" />
+    <link href="libs/remark-css/hygge-duke.css" rel="stylesheet" />
+    <link rel="stylesheet" href="libs/cc-fonts.css" type="text/css" />
+    <link rel="stylesheet" href="libs/figure-captions.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+# STA 517 3.0 Programming and Statistical Computing with R
+## An Introduction to the Bootstrap Method
+### Dr Thiyanga Talagala
+### 22 November 2020
+
+---
+
+
+
+&lt;!--https://statisticsbyjim.com/hypothesis-testing/bootstrapping/--&gt;
+
+# What is a bootstrap?
+
+
+- Bootstrap is a method of inference.
+
+- Bradley Efron first introduced this approach in 1979.
+
+    - Link to his original paper is [here](https://projecteuclid.org/euclid.aos/1176344552).
+    
+![](brad.jpeg)
+
+- Bootstrapping is a computer-intensive procedure.
+
+
+---
+
+# Applications
+
+- Estimate the standard error of any statistic and to obtain a confidence interval (CI) for it.
+
+- This is useful when CI doesn't have a closed form, or it has a very complicated one.
+
+- Hypothesis testing
+
+- Bootstrap sampling in regression, etc.
+
+
+## Three forms of bootstrapping 
+
+- Nonparametric (resampling)
+
+- Semiparametric (adding noise)
+
+- Parametric (simulation)
+
+&lt;!--https://online.stat.psu.edu/stat555/node/119/--&gt;
+
+&lt;!--There are three forms of bootstrapping which differ primarily in how the population is estimated. Most people who have heard of bootstrapping have only heard of the so-called nonparametric or resampling bootstrap.--&gt;
+
+---
+##  Bootstrapping Resamples 
+
+- The bootstrap sample is the same size as the original sample data. 
+
+- As a result, some observations will be represented multiple times in the bootstrap sample while others will not be selected at all.
+
+## Example of Bootstrap Samples
+
+![](bootstrap.png)
+
+
+- Bootstrapping does not take new observations from the population. 
+
+- It treats the original sample as a proxy for the real population and then draws random samples from it. 
+
+- Consequently, the central assumption for bootstrapping is that the original sample accurately represents the actual population.
+ 
+---
+
+# Steps
+
+1. Take a sample from population. This is called the **original sample**. Suppose the sample size is `\(n\)`.
+
+2. Draw a sample from the original sample data with replacement with size `\(n\)` and repeat this step `\(N\)` times.
+
+3. Compute the statistic of `\(\theta\)` for each Bootstrap Sample, and there will be totally `\(N\)` estimates of `\(\theta\)`.
+
+4. Construct a sampling distribution with these `\(N\)` Bootstrap statistics and use it to make further statistical inference.
+---
+
+![](bs.PNG)
+
+---
+## Differences between Bootstrapping and Traditional Inference Methods
+
+- how they estimate sampling distributions
+
+- "The traditional approach also uses theory to tell what the sampling distribution should look like, but the results fall apart if the assumptions of the theory are not met. The bootstrapping method, on the other hand, takes the original sample data and then resamples it to create many bootstrap samples."
+
+&gt; source: towards data science.
+
+&lt;!--https://towardsdatascience.com/bootstrapping-statistics-what-it-is-and-why-its-used-e2fa29577307#:~:text=The%20traditional%20approach%20also%20uses,create%20many%20%5Bsimulated%5D%20samples.--&gt;
+
+
+---
+
+## Example 1
+
+&lt;!--http://bcs.whfreeman.com/webpub/statistics/ips9e/9781319013387/companionchapters/companionchapter16.pdf--&gt;
+
+Height of randomly selected individuals 
+
+
+```r
+height &lt;- c(5.2, 6.1, 5.5, 5.4, 5.3)
+height
+```
+
+```
+[1] 5.2 6.1 5.5 5.4 5.3
+```
+
+1.  Construct 1000 bootstrap samples.
+
+2. Calculate the sample mean for each of the resamples. 
+
+3. Make a histogram of the means of the 1000 bootstrap samples. This is the bootstrap distribution.
+
+4.  Calculate the bootstrap standard error. 
+
+---
+## Example 1 (cont.)
+
+Help:
+
+`$$\bar{X*} = \frac{1}{N}\sum_{i=1}^N\bar{x}_{i}^{bootstrap}$$`
+
+`$$se(\bar{X*}) =\sqrt{\frac{1}{N-1}\sum_{i=1}^N (\bar{x}_{i}^{bootstrap} - \bar{X*})^2}$$`
+
+The bootstrap standard error, of a statistic is the standard deviation of the bootstrap distribution of that statistic.
+
+---
+
+## Classical confidence interval
+
+`$$[\bar{x}- t_{\alpha/2, n-1}se(\bar{x}), \bar{x}- t_{\alpha/2, n-1}se(\bar{x})]$$`
+
+## Confidence intervals via bootstrap
+
+- `boot` package can generate bootstrap samples.
+
+- Step 1: To use the `boot` function for drawing samples, you need a function to compute the statistic of interest.
+
+
+```r
+samplemean &lt;- function(data, indices) {
+  return(mean(data[indices]))
+}
+```
+
+It should have at least two arguments: 
+
+  i) `data`: the original data
+
+  ii) a vector containing `indices`: frequencies or weights which define the bootstrap sample.
+
+`data[indices]` Creates the bootstrap sample (i.e., subset the provided data by the “indices” parameter). “indices” is automatically provided by the “boot” function; this is the sampling with replacement portion of bootstrapping.
+
+---
+
+## Confidence intervals via bootstrap (cont.)
+
+Step 2: Conduct the bootstrapping
+
+
+```r
+library(boot)
+result &lt;-  boot(data = height, statistic = samplemean, R = 1000)
+result
+```
+
+```
+
+ORDINARY NONPARAMETRIC BOOTSTRAP
+
+
+Call:
+boot(data = height, statistic = samplemean, R = 1000)
+
+
+Bootstrap Statistics :
+    original   bias    std. error
+t1*      5.5 -0.00226   0.1391239
+```
+
+&lt;!--http://people.tamu.edu/~alawing/materials/ESSM689/Btutorial.pdf--&gt;
+
+
+---
+
+## View some calculated statistics of boot object
+
+.pull-left[
+
+**Bootstrap sample means**
+
+```r
+result$t
+```
+
+```
+        [,1]
+   [1,] 5.38
+   [2,] 5.58
+   [3,] 5.50
+   [4,] 5.36
+   [5,] 5.50
+   [6,] 5.20
+   [7,] 5.38
+   [8,] 5.44
+   [9,] 5.48
+  [10,] 5.72
+  [11,] 5.26
+  [12,] 5.60
+  [13,] 5.66
+  [14,] 5.42
+  [15,] 5.34
+  [16,] 5.54
+  [17,] 5.38
+  [18,] 5.34
+  [19,] 5.30
+  [20,] 5.62
+  [21,] 5.40
+  [22,] 5.40
+  [23,] 5.40
+  [24,] 5.66
+  [25,] 5.50
+  [26,] 5.52
+  [27,] 5.52
+  [28,] 5.42
+  [29,] 5.28
+  [30,] 5.70
+  [31,] 5.52
+  [32,] 5.48
+  [33,] 5.42
+  [34,] 5.68
+  [35,] 5.52
+  [36,] 5.38
+  [37,] 5.42
+  [38,] 5.46
+  [39,] 5.42
+  [40,] 5.50
+  [41,] 5.52
+  [42,] 5.58
+  [43,] 5.46
+  [44,] 5.26
+  [45,] 5.48
+  [46,] 5.34
+  [47,] 5.52
+  [48,] 5.60
+  [49,] 5.52
+  [50,] 5.48
+  [51,] 5.64
+  [52,] 5.52
+  [53,] 5.48
+  [54,] 5.46
+  [55,] 5.62
+  [56,] 5.34
+  [57,] 5.80
+  [58,] 5.26
+  [59,] 5.36
+  [60,] 5.40
+  [61,] 5.56
+  [62,] 5.36
+  [63,] 5.52
+  [64,] 5.64
+  [65,] 5.54
+  [66,] 5.66
+  [67,] 5.62
+  [68,] 5.54
+  [69,] 5.56
+  [70,] 5.50
+  [71,] 5.34
+  [72,] 5.54
+  [73,] 5.48
+  [74,] 5.40
+  [75,] 5.80
+  [76,] 5.60
+  [77,] 5.62
+  [78,] 5.32
+  [79,] 5.40
+  [80,] 5.52
+  [81,] 5.56
+  [82,] 5.42
+  [83,] 5.72
+  [84,] 5.50
+  [85,] 5.34
+  [86,] 5.48
+  [87,] 5.38
+  [88,] 5.66
+  [89,] 5.44
+  [90,] 5.62
+  [91,] 5.64
+  [92,] 5.52
+  [93,] 5.56
+  [94,] 5.26
+  [95,] 5.22
+  [96,] 5.66
+  [97,] 5.48
+  [98,] 5.44
+  [99,] 5.54
+ [100,] 5.38
+ [101,] 5.42
+ [102,] 5.34
+ [103,] 5.46
+ [104,] 5.48
+ [105,] 5.30
+ [106,] 5.28
+ [107,] 5.50
+ [108,] 5.34
+ [109,] 5.52
+ [110,] 5.32
+ [111,] 5.62
+ [112,] 5.40
+ [113,] 5.46
+ [114,] 5.36
+ [115,] 5.68
+ [116,] 5.68
+ [117,] 5.34
+ [118,] 5.82
+ [119,] 5.30
+ [120,] 5.46
+ [121,] 5.70
+ [122,] 5.48
+ [123,] 5.38
+ [124,] 5.62
+ [125,] 5.36
+ [126,] 5.48
+ [127,] 5.84
+ [128,] 5.78
+ [129,] 5.28
+ [130,] 5.64
+ [131,] 5.34
+ [132,] 5.56
+ [133,] 5.64
+ [134,] 5.48
+ [135,] 5.70
+ [136,] 5.28
+ [137,] 5.50
+ [138,] 5.40
+ [139,] 5.52
+ [140,] 5.54
+ [141,] 5.48
+ [142,] 5.38
+ [143,] 5.56
+ [144,] 5.56
+ [145,] 5.50
+ [146,] 5.54
+ [147,] 5.30
+ [148,] 5.36
+ [149,] 5.56
+ [150,] 5.34
+ [151,] 5.44
+ [152,] 5.52
+ [153,] 5.36
+ [154,] 5.76
+ [155,] 5.68
+ [156,] 5.32
+ [157,] 5.58
+ [158,] 5.40
+ [159,] 5.42
+ [160,] 5.64
+ [161,] 5.52
+ [162,] 5.64
+ [163,] 5.70
+ [164,] 5.40
+ [165,] 5.36
+ [166,] 5.50
+ [167,] 5.42
+ [168,] 5.36
+ [169,] 5.24
+ [170,] 5.34
+ [171,] 5.74
+ [172,] 5.40
+ [173,] 5.62
+ [174,] 5.56
+ [175,] 5.38
+ [176,] 5.58
+ [177,] 5.54
+ [178,] 5.68
+ [179,] 5.82
+ [180,] 5.50
+ [181,] 5.48
+ [182,] 5.40
+ [183,] 5.64
+ [184,] 5.58
+ [185,] 5.70
+ [186,] 5.66
+ [187,] 5.60
+ [188,] 5.32
+ [189,] 5.66
+ [190,] 5.32
+ [191,] 5.66
+ [192,] 5.78
+ [193,] 5.34
+ [194,] 5.48
+ [195,] 5.48
+ [196,] 5.66
+ [197,] 5.48
+ [198,] 5.42
+ [199,] 5.48
+ [200,] 5.48
+ [201,] 5.46
+ [202,] 5.70
+ [203,] 5.40
+ [204,] 5.40
+ [205,] 5.52
+ [206,] 5.58
+ [207,] 5.38
+ [208,] 5.68
+ [209,] 5.42
+ [210,] 5.30
+ [211,] 5.66
+ [212,] 5.38
+ [213,] 5.28
+ [214,] 5.34
+ [215,] 5.58
+ [216,] 5.40
+ [217,] 5.58
+ [218,] 5.46
+ [219,] 5.40
+ [220,] 5.48
+ [221,] 5.36
+ [222,] 5.54
+ [223,] 5.68
+ [224,] 5.48
+ [225,] 5.48
+ [226,] 5.40
+ [227,] 5.52
+ [228,] 5.44
+ [229,] 5.66
+ [230,] 5.46
+ [231,] 5.34
+ [232,] 5.80
+ [233,] 5.64
+ [234,] 5.60
+ [235,] 5.86
+ [236,] 5.44
+ [237,] 5.34
+ [238,] 5.36
+ [239,] 5.52
+ [240,] 5.36
+ [241,] 5.44
+ [242,] 5.54
+ [243,] 5.34
+ [244,] 5.44
+ [245,] 5.32
+ [246,] 5.54
+ [247,] 5.48
+ [248,] 5.56
+ [249,] 5.30
+ [250,] 5.30
+ [251,] 5.70
+ [252,] 5.50
+ [253,] 5.44
+ [254,] 5.34
+ [255,] 5.42
+ [256,] 5.66
+ [257,] 5.54
+ [258,] 5.64
+ [259,] 5.34
+ [260,] 5.58
+ [261,] 5.34
+ [262,] 5.56
+ [263,] 5.70
+ [264,] 5.40
+ [265,] 5.34
+ [266,] 5.48
+ [267,] 5.80
+ [268,] 5.30
+ [269,] 5.68
+ [270,] 5.46
+ [271,] 5.54
+ [272,] 5.60
+ [273,] 5.46
+ [274,] 5.42
+ [275,] 5.42
+ [276,] 5.64
+ [277,] 5.48
+ [278,] 5.62
+ [279,] 5.32
+ [280,] 5.52
+ [281,] 5.60
+ [282,] 5.34
+ [283,] 5.54
+ [284,] 5.46
+ [285,] 5.54
+ [286,] 5.36
+ [287,] 5.54
+ [288,] 5.48
+ [289,] 5.84
+ [290,] 5.72
+ [291,] 5.68
+ [292,] 5.36
+ [293,] 5.64
+ [294,] 5.60
+ [295,] 5.42
+ [296,] 5.48
+ [297,] 5.32
+ [298,] 5.48
+ [299,] 5.44
+ [300,] 5.56
+ [301,] 5.70
+ [302,] 5.48
+ [303,] 5.40
+ [304,] 5.40
+ [305,] 5.64
+ [306,] 5.40
+ [307,] 5.34
+ [308,] 5.52
+ [309,] 5.34
+ [310,] 5.36
+ [311,] 5.68
+ [312,] 5.48
+ [313,] 5.32
+ [314,] 5.46
+ [315,] 5.50
+ [316,] 5.32
+ [317,] 5.32
+ [318,] 5.76
+ [319,] 5.62
+ [320,] 5.70
+ [321,] 5.68
+ [322,] 5.62
+ [323,] 5.82
+ [324,] 5.40
+ [325,] 5.48
+ [326,] 5.52
+ [327,] 5.32
+ [328,] 5.64
+ [329,] 5.44
+ [330,] 5.62
+ [331,] 5.62
+ [332,] 5.52
+ [333,] 5.52
+ [334,] 5.76
+ [335,] 5.50
+ [336,] 5.70
+ [337,] 5.36
+ [338,] 5.34
+ [339,] 5.56
+ [340,] 5.36
+ [341,] 5.50
+ [342,] 5.48
+ [343,] 5.50
+ [344,] 5.34
+ [345,] 5.48
+ [346,] 5.44
+ [347,] 5.62
+ [348,] 5.56
+ [349,] 5.60
+ [350,] 5.32
+ [351,] 5.54
+ [352,] 5.58
+ [353,] 5.46
+ [354,] 5.42
+ [355,] 5.40
+ [356,] 5.30
+ [357,] 5.68
+ [358,] 5.84
+ [359,] 5.26
+ [360,] 5.36
+ [361,] 5.52
+ [362,] 5.34
+ [363,] 5.50
+ [364,] 5.46
+ [365,] 5.40
+ [366,] 5.96
+ [367,] 5.82
+ [368,] 5.40
+ [369,] 5.38
+ [370,] 5.50
+ [371,] 5.46
+ [372,] 5.44
+ [373,] 5.36
+ [374,] 5.62
+ [375,] 5.38
+ [376,] 5.52
+ [377,] 5.46
+ [378,] 5.30
+ [379,] 5.38
+ [380,] 5.68
+ [381,] 5.54
+ [382,] 5.48
+ [383,] 5.66
+ [384,] 5.52
+ [385,] 5.38
+ [386,] 5.48
+ [387,] 5.44
+ [388,] 5.54
+ [389,] 5.48
+ [390,] 5.74
+ [391,] 5.48
+ [392,] 5.28
+ [393,] 5.78
+ [394,] 5.34
+ [395,] 5.52
+ [396,] 5.68
+ [397,] 5.34
+ [398,] 5.54
+ [399,] 5.50
+ [400,] 5.48
+ [401,] 5.34
+ [402,] 5.52
+ [403,] 5.54
+ [404,] 5.48
+ [405,] 5.44
+ [406,] 5.86
+ [407,] 5.64
+ [408,] 5.44
+ [409,] 5.42
+ [410,] 5.50
+ [411,] 5.68
+ [412,] 5.46
+ [413,] 5.50
+ [414,] 5.42
+ [415,] 5.42
+ [416,] 5.46
+ [417,] 5.48
+ [418,] 5.82
+ [419,] 5.60
+ [420,] 5.66
+ [421,] 5.72
+ [422,] 5.34
+ [423,] 5.48
+ [424,] 5.76
+ [425,] 5.70
+ [426,] 5.36
+ [427,] 5.32
+ [428,] 5.50
+ [429,] 5.48
+ [430,] 5.36
+ [431,] 5.48
+ [432,] 5.44
+ [433,] 5.34
+ [434,] 5.48
+ [435,] 5.40
+ [436,] 5.68
+ [437,] 5.50
+ [438,] 5.38
+ [439,] 5.32
+ [440,] 5.38
+ [441,] 5.34
+ [442,] 5.34
+ [443,] 5.40
+ [444,] 5.32
+ [445,] 5.58
+ [446,] 5.54
+ [447,] 5.38
+ [448,] 5.62
+ [449,] 5.62
+ [450,] 5.36
+ [451,] 5.44
+ [452,] 5.48
+ [453,] 5.94
+ [454,] 5.52
+ [455,] 5.48
+ [456,] 5.40
+ [457,] 5.50
+ [458,] 5.40
+ [459,] 5.54
+ [460,] 5.66
+ [461,] 5.46
+ [462,] 5.44
+ [463,] 5.34
+ [464,] 5.34
+ [465,] 5.52
+ [466,] 5.48
+ [467,] 5.50
+ [468,] 5.42
+ [469,] 5.50
+ [470,] 5.50
+ [471,] 5.56
+ [472,] 5.42
+ [473,] 5.96
+ [474,] 5.36
+ [475,] 5.32
+ [476,] 5.52
+ [477,] 5.34
+ [478,] 5.40
+ [479,] 5.68
+ [480,] 5.56
+ [481,] 5.40
+ [482,] 5.54
+ [483,] 5.42
+ [484,] 5.52
+ [485,] 5.50
+ [486,] 5.60
+ [487,] 5.28
+ [488,] 5.34
+ [489,] 5.48
+ [490,] 5.54
+ [491,] 5.72
+ [492,] 5.36
+ [493,] 5.52
+ [494,] 5.48
+ [495,] 5.50
+ [496,] 5.38
+ [497,] 5.66
+ [498,] 5.54
+ [499,] 5.50
+ [500,] 5.66
+ [501,] 5.36
+ [502,] 5.30
+ [503,] 5.66
+ [504,] 5.52
+ [505,] 5.40
+ [506,] 5.36
+ [507,] 5.34
+ [508,] 5.62
+ [509,] 5.52
+ [510,] 5.44
+ [511,] 5.52
+ [512,] 5.38
+ [513,] 5.56
+ [514,] 5.30
+ [515,] 5.52
+ [516,] 5.58
+ [517,] 5.38
+ [518,] 5.28
+ [519,] 5.70
+ [520,] 5.74
+ [521,] 5.38
+ [522,] 5.54
+ [523,] 5.52
+ [524,] 5.32
+ [525,] 5.46
+ [526,] 5.36
+ [527,] 5.42
+ [528,] 5.36
+ [529,] 5.56
+ [530,] 5.32
+ [531,] 5.66
+ [532,] 5.56
+ [533,] 5.36
+ [534,] 5.40
+ [535,] 5.50
+ [536,] 5.66
+ [537,] 5.50
+ [538,] 5.50
+ [539,] 5.50
+ [540,] 5.50
+ [541,] 5.50
+ [542,] 5.44
+ [543,] 5.66
+ [544,] 5.40
+ [545,] 5.64
+ [546,] 5.36
+ [547,] 5.40
+ [548,] 5.76
+ [549,] 5.38
+ [550,] 5.52
+ [551,] 5.50
+ [552,] 5.36
+ [553,] 5.52
+ [554,] 5.70
+ [555,] 5.30
+ [556,] 5.52
+ [557,] 5.50
+ [558,] 5.74
+ [559,] 5.54
+ [560,] 5.62
+ [561,] 5.52
+ [562,] 5.66
+ [563,] 5.32
+ [564,] 5.62
+ [565,] 5.66
+ [566,] 5.42
+ [567,] 5.48
+ [568,] 5.44
+ [569,] 5.34
+ [570,] 5.48
+ [571,] 5.62
+ [572,] 5.70
+ [573,] 5.62
+ [574,] 5.64
+ [575,] 5.66
+ [576,] 5.34
+ [577,] 5.40
+ [578,] 5.34
+ [579,] 5.68
+ [580,] 5.68
+ [581,] 5.74
+ [582,] 5.66
+ [583,] 5.50
+ [584,] 5.54
+ [585,] 5.68
+ [586,] 5.40
+ [587,] 5.46
+ [588,] 5.66
+ [589,] 5.48
+ [590,] 5.48
+ [591,] 5.56
+ [592,] 5.50
+ [593,] 5.38
+ [594,] 5.48
+ [595,] 5.68
+ [596,] 5.48
+ [597,] 5.74
+ [598,] 5.34
+ [599,] 5.82
+ [600,] 5.30
+ [601,] 5.28
+ [602,] 5.32
+ [603,] 5.52
+ [604,] 5.54
+ [605,] 5.30
+ [606,] 5.66
+ [607,] 5.40
+ [608,] 5.76
+ [609,] 5.46
+ [610,] 5.40
+ [611,] 5.68
+ [612,] 5.84
+ [613,] 5.62
+ [614,] 5.68
+ [615,] 5.44
+ [616,] 5.68
+ [617,] 5.52
+ [618,] 5.30
+ [619,] 5.38
+ [620,] 5.34
+ [621,] 5.48
+ [622,] 5.54
+ [623,] 5.30
+ [624,] 5.34
+ [625,] 5.52
+ [626,] 5.44
+ [627,] 5.64
+ [628,] 5.94
+ [629,] 5.54
+ [630,] 5.44
+ [631,] 5.56
+ [632,] 5.60
+ [633,] 5.84
+ [634,] 5.48
+ [635,] 5.28
+ [636,] 5.62
+ [637,] 5.34
+ [638,] 5.38
+ [639,] 5.58
+ [640,] 5.50
+ [641,] 5.40
+ [642,] 5.48
+ [643,] 5.64
+ [644,] 5.44
+ [645,] 5.58
+ [646,] 5.34
+ [647,] 5.58
+ [648,] 5.36
+ [649,] 5.80
+ [650,] 5.42
+ [651,] 5.50
+ [652,] 5.66
+ [653,] 5.34
+ [654,] 5.50
+ [655,] 5.56
+ [656,] 5.34
+ [657,] 5.30
+ [658,] 5.32
+ [659,] 5.32
+ [660,] 5.46
+ [661,] 5.62
+ [662,] 5.40
+ [663,] 5.46
+ [664,] 5.70
+ [665,] 5.82
+ [666,] 5.54
+ [667,] 5.50
+ [668,] 5.40
+ [669,] 5.34
+ [670,] 5.38
+ [671,] 5.58
+ [672,] 5.52
+ [673,] 5.54
+ [674,] 5.52
+ [675,] 5.58
+ [676,] 5.50
+ [677,] 5.42
+ [678,] 5.52
+ [679,] 5.48
+ [680,] 5.44
+ [681,] 5.54
+ [682,] 5.54
+ [683,] 5.32
+ [684,] 5.32
+ [685,] 5.54
+ [686,] 5.52
+ [687,] 5.50
+ [688,] 5.50
+ [689,] 5.32
+ [690,] 5.48
+ [691,] 5.40
+ [692,] 5.34
+ [693,] 5.46
+ [694,] 5.26
+ [695,] 5.50
+ [696,] 5.58
+ [697,] 5.66
+ [698,] 5.72
+ [699,] 5.34
+ [700,] 5.54
+ [701,] 5.30
+ [702,] 5.68
+ [703,] 5.50
+ [704,] 5.48
+ [705,] 5.80
+ [706,] 5.56
+ [707,] 5.42
+ [708,] 5.34
+ [709,] 5.36
+ [710,] 5.50
+ [711,] 5.50
+ [712,] 5.30
+ [713,] 5.50
+ [714,] 5.54
+ [715,] 5.40
+ [716,] 5.32
+ [717,] 5.34
+ [718,] 5.62
+ [719,] 5.52
+ [720,] 5.52
+ [721,] 5.56
+ [722,] 5.36
+ [723,] 5.32
+ [724,] 5.44
+ [725,] 5.40
+ [726,] 5.58
+ [727,] 5.34
+ [728,] 5.40
+ [729,] 5.50
+ [730,] 5.76
+ [731,] 5.32
+ [732,] 5.50
+ [733,] 5.56
+ [734,] 5.62
+ [735,] 5.62
+ [736,] 5.34
+ [737,] 5.50
+ [738,] 5.38
+ [739,] 5.36
+ [740,] 5.78
+ [741,] 5.54
+ [742,] 5.40
+ [743,] 5.22
+ [744,] 5.80
+ [745,] 5.58
+ [746,] 5.74
+ [747,] 5.54
+ [748,] 5.48
+ [749,] 5.54
+ [750,] 5.54
+ [751,] 5.50
+ [752,] 5.28
+ [753,] 5.30
+ [754,] 5.50
+ [755,] 5.28
+ [756,] 5.50
+ [757,] 5.64
+ [758,] 5.48
+ [759,] 5.62
+ [760,] 5.72
+ [761,] 5.64
+ [762,] 5.36
+ [763,] 5.56
+ [764,] 5.58
+ [765,] 5.80
+ [766,] 5.46
+ [767,] 5.62
+ [768,] 5.34
+ [769,] 5.42
+ [770,] 5.56
+ [771,] 5.68
+ [772,] 5.60
+ [773,] 5.46
+ [774,] 5.52
+ [775,] 5.64
+ [776,] 5.24
+ [777,] 5.50
+ [778,] 5.96
+ [779,] 5.32
+ [780,] 5.30
+ [781,] 5.62
+ [782,] 5.36
+ [783,] 5.36
+ [784,] 5.48
+ [785,] 5.72
+ [786,] 5.36
+ [787,] 5.38
+ [788,] 5.82
+ [789,] 5.66
+ [790,] 5.46
+ [791,] 5.82
+ [792,] 5.54
+ [793,] 5.40
+ [794,] 5.48
+ [795,] 5.64
+ [796,] 5.34
+ [797,] 5.44
+ [798,] 5.60
+ [799,] 5.50
+ [800,] 5.32
+ [801,] 5.82
+ [802,] 5.42
+ [803,] 5.68
+ [804,] 5.32
+ [805,] 5.68
+ [806,] 5.52
+ [807,] 5.68
+ [808,] 5.52
+ [809,] 5.40
+ [810,] 5.36
+ [811,] 5.44
+ [812,] 5.40
+ [813,] 5.62
+ [814,] 5.42
+ [815,] 5.54
+ [816,] 5.32
+ [817,] 5.54
+ [818,] 5.50
+ [819,] 5.58
+ [820,] 5.38
+ [821,] 5.74
+ [822,] 5.58
+ [823,] 5.28
+ [824,] 5.48
+ [825,] 5.28
+ [826,] 5.70
+ [827,] 5.34
+ [828,] 5.44
+ [829,] 5.34
+ [830,] 5.48
+ [831,] 5.34
+ [832,] 5.58
+ [833,] 5.62
+ [834,] 5.38
+ [835,] 5.60
+ [836,] 5.28
+ [837,] 5.66
+ [838,] 5.34
+ [839,] 5.66
+ [840,] 5.36
+ [841,] 5.62
+ [842,] 5.50
+ [843,] 5.42
+ [844,] 5.52
+ [845,] 5.34
+ [846,] 5.50
+ [847,] 5.62
+ [848,] 5.54
+ [849,] 5.60
+ [850,] 5.22
+ [851,] 5.50
+ [852,] 5.28
+ [853,] 5.32
+ [854,] 5.44
+ [855,] 5.80
+ [856,] 5.54
+ [857,] 5.48
+ [858,] 5.66
+ [859,] 5.26
+ [860,] 5.36
+ [861,] 5.42
+ [862,] 5.62
+ [863,] 5.78
+ [864,] 5.44
+ [865,] 5.46
+ [866,] 5.48
+ [867,] 5.30
+ [868,] 5.32
+ [869,] 5.92
+ [870,] 5.52
+ [871,] 5.56
+ [872,] 5.54
+ [873,] 5.48
+ [874,] 5.40
+ [875,] 5.34
+ [876,] 5.48
+ [877,] 5.68
+ [878,] 5.48
+ [879,] 5.34
+ [880,] 5.34
+ [881,] 5.48
+ [882,] 5.66
+ [883,] 5.64
+ [884,] 5.80
+ [885,] 5.56
+ [886,] 5.50
+ [887,] 5.48
+ [888,] 5.68
+ [889,] 5.36
+ [890,] 5.58
+ [891,] 5.66
+ [892,] 5.60
+ [893,] 5.32
+ [894,] 5.70
+ [895,] 5.52
+ [896,] 5.46
+ [897,] 5.60
+ [898,] 5.52
+ [899,] 5.52
+ [900,] 5.82
+ [901,] 5.52
+ [902,] 5.62
+ [903,] 5.30
+ [904,] 5.32
+ [905,] 5.60
+ [906,] 5.68
+ [907,] 5.32
+ [908,] 5.52
+ [909,] 5.70
+ [910,] 5.52
+ [911,] 5.60
+ [912,] 5.48
+ [913,] 5.64
+ [914,] 5.40
+ [915,] 5.44
+ [916,] 5.48
+ [917,] 5.22
+ [918,] 5.46
+ [919,] 5.44
+ [920,] 5.64
+ [921,] 5.56
+ [922,] 5.36
+ [923,] 5.36
+ [924,] 5.28
+ [925,] 5.44
+ [926,] 5.54
+ [927,] 5.48
+ [928,] 5.64
+ [929,] 5.48
+ [930,] 5.38
+ [931,] 5.34
+ [932,] 5.48
+ [933,] 5.64
+ [934,] 5.84
+ [935,] 5.56
+ [936,] 5.42
+ [937,] 5.52
+ [938,] 5.44
+ [939,] 5.50
+ [940,] 5.34
+ [941,] 5.68
+ [942,] 5.40
+ [943,] 5.38
+ [944,] 5.48
+ [945,] 5.32
+ [946,] 5.50
+ [947,] 5.38
+ [948,] 5.38
+ [949,] 5.46
+ [950,] 5.36
+ [951,] 5.46
+ [952,] 5.48
+ [953,] 5.46
+ [954,] 5.60
+ [955,] 5.32
+ [956,] 5.54
+ [957,] 5.40
+ [958,] 5.82
+ [959,] 5.50
+ [960,] 5.46
+ [961,] 5.64
+ [962,] 5.46
+ [963,] 5.72
+ [964,] 5.70
+ [965,] 5.66
+ [966,] 5.60
+ [967,] 5.52
+ [968,] 5.34
+ [969,] 5.66
+ [970,] 5.46
+ [971,] 5.50
+ [972,] 5.58
+ [973,] 5.36
+ [974,] 5.44
+ [975,] 5.52
+ [976,] 5.54
+ [977,] 5.40
+ [978,] 5.56
+ [979,] 5.68
+ [980,] 5.40
+ [981,] 5.50
+ [982,] 5.30
+ [983,] 5.62
+ [984,] 5.36
+ [985,] 5.32
+ [986,] 5.34
+ [987,] 5.80
+ [988,] 5.30
+ [989,] 5.56
+ [990,] 5.24
+ [991,] 5.60
+ [992,] 5.44
+ [993,] 5.38
+ [994,] 5.34
+ [995,] 5.50
+ [996,] 5.62
+ [997,] 5.28
+ [998,] 5.74
+ [999,] 5.38
+[1000,] 5.44
+```
+]
+
+.pull-right[
+
+**Original sample mean**
+
+
+```r
+mean(height)
+```
+
+```
+[1] 5.5
+```
+
+]
+
+---
+## Make a histogram of the means of the 1000 bootstrap samples
+
+
+```r
+df &lt;- data.frame(mean=result$t)
+library(ggplot2)
+ggplot(df, aes(x=mean)) + geom_histogram(col="white")
+```
+
+![](l14_files/figure-html/unnamed-chunk-6-1.png)&lt;!-- --&gt;
+
+---
+
+## Understanding the output
+
+
+```r
+result
+```
+
+```
+
+ORDINARY NONPARAMETRIC BOOTSTRAP
+
+
+Call:
+boot(data = height, statistic = samplemean, R = 1000)
+
+
+Bootstrap Statistics :
+    original   bias    std. error
+t1*      5.5 -0.00226   0.1391239
+```
+
+
+
+```r
+mean(height)
+```
+
+```
+[1] 5.5
+```
+
+```r
+mean(result$t) - mean(height)
+```
+
+```
+[1] -0.00226
+```
+
+```r
+sd(result$t)
+```
+
+```
+[1] 0.1391239
+```
+
+---
+## Confidence intervals via bootstrap (cont.)
+
+**Method 1:**
+
+The 95% bootstrap confidence interval is
+
+
+```r
+c(sort(result$t)[25],sort(result$t)[975])
+```
+
+```
+[1] 5.28 5.82
+```
+
+**Method 2:**
+
+
+
+```r
+boot.ci(result, type="all")
+```
+
+```
+Warning in boot.ci(result, type = "all"): bootstrap variances needed for
+studentized intervals
+```
+
+```
+BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+Based on 1000 bootstrap replicates
+
+CALL : 
+boot.ci(boot.out = result, type = "all")
+
+Intervals : 
+Level      Normal              Basic         
+95%   ( 5.230,  5.775 )   ( 5.180,  5.720 )  
+
+Level     Percentile            BCa          
+95%   ( 5.280,  5.820 )   ( 5.300,  5.844 )  
+Calculations and Intervals on Original Scale
+Some BCa intervals may be unstable
+```
+
+---
+
+
+## Confidence intervals via bootstrap (cont.)
+
+1. Normal
+
+2. Basic
+
+3. Percentile
+
+4. BCa (“Bias Corrected and Accelerated)
+
+Reading here: https://www.r-bloggers.com/2019/09/understanding-bootstrap-confidence-interval-output-from-the-r-boot-package/
+
+---
+
+## Hypothesis testing
+
+`$$H_0: \mu =5$$`
+
+`$$H_1: \mu \neq 5$$`
+
+
+```r
+boot.ci(result, type="all")
+```
+
+```
+Warning in boot.ci(result, type = "all"): bootstrap variances needed for
+studentized intervals
+```
+
+```
+BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+Based on 1000 bootstrap replicates
+
+CALL : 
+boot.ci(boot.out = result, type = "all")
+
+Intervals : 
+Level      Normal              Basic         
+95%   ( 5.230,  5.775 )   ( 5.180,  5.720 )  
+
+Level     Percentile            BCa          
+95%   ( 5.280,  5.820 )   ( 5.300,  5.844 )  
+Calculations and Intervals on Original Scale
+Some BCa intervals may be unstable
+```
+
+5 is outside the interval. Hence, `\(H_0\)` would be rejected under 0.05 level of significance. We can conclude that population mean is significantly different from 5.
+
+
+
+---
+
+## Your turn
+
+Compute bootstrap confidence interval for median.
+
+data: `heights`
+
+---
+## Answer
+
+
+```r
+samplemedian &lt;- function(data, indices) {
+  return(median(data[indices]))
+}
+
+resultmedian &lt;-  boot(data = height, statistic = samplemedian, R = 1000)
+resultmedian
+```
+
+```
+
+ORDINARY NONPARAMETRIC BOOTSTRAP
+
+
+Call:
+boot(data = height, statistic = samplemedian, R = 1000)
+
+
+Bootstrap Statistics :
+    original  bias    std. error
+t1*      5.4  0.0302   0.1936116
+```
+
+
+---
+
+## Answer (cont.)
+
+
+```r
+boot.ci(resultmedian, type="all")
+```
+
+```
+Warning in boot.ci(resultmedian, type = "all"): bootstrap variances needed for
+studentized intervals
+```
+
+```
+BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
+Based on 1000 bootstrap replicates
+
+CALL : 
+boot.ci(boot.out = resultmedian, type = "all")
+
+Intervals : 
+Level      Normal              Basic         
+95%   ( 4.990,  5.749 )   ( 4.700,  5.600 )  
+
+Level     Percentile            BCa          
+95%   ( 5.2,  6.1 )   ( 5.2,  5.5 )  
+Calculations and Intervals on Original Scale
+Some BCa intervals may be unstable
+```
+
+
+---
+## Jackknife Approach
+
+
+ - Unlike bootstrap, jackknife is an iterative process. A parameter is calculated on the whole dataset and it is repeatedly recalculated by removing an element one after another.
+ 
+ - The main application of jackknife is to reduce bias and evaluate variance for an estimator.
+ 
+---
+
+## Exercise
+
+Construct 
+
+- CIs for median `Sepal.Length`, 
+
+- CIs for median `Sepal.Width` and
+
+- CIs for Spearman's rank correlation coefficient between  `Sepal.Length` and `Sepal.Width`
+
+using bootstrap sampling.
+
+Data: `iris`
+
+---
+
+class: center, middle
+
+Slides available at: https://thiyanga.netlify.app/courses/rmsc2020/contentr/
+
+All rights reserved by [Thiyanga S. Talagala](https://thiyanga.netlify.com/)
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="libs/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+"highlightStyle": "github",
+"highlightLines": true,
+"countIncrementalSlides": false
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
